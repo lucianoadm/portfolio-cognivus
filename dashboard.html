@@ -1,83 +1,305 @@
 <!DOCTYPE html>
 <!--
-    SISTEMA: Painel de formação e prática
-    VERSÃO: v2.0.2 — totais calculados a partir dos dados (js/formacao-data.js)
-    AUTOR: Luciano P. de Moura
+===============================================================================
+PROJETO:      Portfólio Pessoal & Mapa Vivo de Capacidades — COGNIVUS
+ARQUIVO:      dashboard.html
+VERSÃO:       12.1.0 (Alternador Destacado 3D/Lista + Auto-Lista no Mobile)
+DATA:         2026-12-06
+AUTOR:        Luciano P. de Moura (COGNIVUS)
+LINGUAGEM:    HTML5 / CSS3 (css/dashboard-cockpit.css) / JS (js/formacao-data.js, js/dashboard.js)
+DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
+              trajetória, jurimetria, IA e sistemas entregues, com alternância
+              evidente para Modo Lista e abertura automática em lista no mobile.
+===============================================================================
 -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formação e prática | Luciano P. de Moura</title>
-  <meta name="description" content="Painel com formações concluídas, em andamento e prática autodeclarada de Luciano P. de Moura, especialista em jurimetria, gestão, IA e engenharia de software.">
+  <title>Mapa Vivo 3D de Capacidades e Formação | Luciano P. de Moura</title>
+  <meta name="description" content="Cockpit interativo 3D e lista auditável com os 6 eixos de formação, trajetória executiva, jurimetria, IA e sistemas entregues por Luciano P. de Moura.">
+  <meta name="author" content="Luciano P. de Moura">
   <link rel="canonical" href="https://luciano.cognivus.com.br/dashboard.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" content="#071120">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#0B0807">
+  <link rel="stylesheet" href="css/dashboard-cockpit.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">Luciano P. de Moura</a>
-      <div class="header-actions">
-        <a class="btn" href="index.html">Voltar ao portfólio</a>
+  <div class="radar-progress-wrap" aria-hidden="true">
+    <div class="radar-progress-bar" id="radarProgress"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← Portfólio</a>
+      <div class="titleblock">
+        LUCIANO P. DE MOURA
+        <small>MAPA VIVO 3D · <span id="modeBadge">COCKPIT ATIVO</span></small>
       </div>
-    </div>
-  </header>
 
-  <main id="main" class="wrap">
-    <div class="page-head">
-      <h1>Formação e prática</h1>
-      <p>Engenharia de software, IA generativa, jurimetria aplicada e ciências jurídicas, reunidas num só painel. Os totais abaixo são calculados a partir da lista.</p>
-      <p class="role">Estagiário de Direito no setor público, Taubaté-SP.</p>
-    </div>
+      <div class="tagline">
+        <h1>Capacidades &amp; Formação <span>// Evidências Auditáveis</span></h1>
+        <p id="headerSummary">Carregando constelação de 6 eixos e pontes interdisciplinares...</p>
+      </div>
 
-    <dl class="kpis" id="kpis" aria-label="Totais"></dl>
+      <div class="metrics-strip" id="topKpis" aria-label="Indicadores consolidados">
+        <div class="metric"><span class="metric-val" id="kpiTotal">0</span><span class="metric-lbl">Evidências</span></div>
+        <div class="metric metric--emerald"><span class="metric-val" id="kpiFormal">0h</span><span class="metric-lbl">Concluído</span></div>
+        <div class="metric metric--gold"><span class="metric-val" id="kpiPratico">0h</span><span class="metric-lbl">Prática/Sist.</span></div>
+        <div class="metric metric--terra"><span class="metric-val" id="kpiAndamento">0h</span><span class="metric-lbl">Direito (Curso)</span></div>
+      </div>
 
-    <!-- OS FILTROS SÃO FIXOS NESTE HTML, O SCRIPT É QUE OS PODE ESCONDER SE NÃO ENCONTRAR DADOS -->
-    <div class="filters" id="filters" role="group" aria-label="Filtrar por status">
-      <button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-      <button class="filter-btn" type="button" data-filter="concluido" aria-pressed="false">Concluídos</button>
-      <button class="filter-btn" type="button" data-filter="andamento" aria-pressed="false">Em andamento</button>
-      <button class="filter-btn" type="button" data-filter="pratico" aria-pressed="false">Aplicação prática</button>
-    </div>
-    <p class="result-count" id="result-count" aria-live="polite"></p>
-
-    <div id="eixos"></div>
-    <noscript><p>Este painel precisa de JavaScript para exibir a lista de formações.</p></noscript>
-
-    <section class="reading" aria-labelledby="leitura-title">
-      <h2 id="leitura-title">Como ler este painel</h2>
-      <dl>
-        <div>
-          <dt>Concluído</dt>
-          <dd>Curso ou graduação finalizados, com certificado ou diploma.</dd>
+      <div class="controls-group">
+        <!-- Alternador Segmentado em Alto Destaque -->
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="Modo de visualização">
+          <button type="button" class="mode-btn active" data-mode="cockpit" aria-pressed="true">Cockpit 3D</button>
+          <button type="button" class="mode-btn" data-mode="lista" aria-pressed="false">Lista Completa</button>
         </div>
-        <div>
-          <dt>Em andamento</dt>
-          <dd>Formação em curso. Suas horas não entram nos totais até a conclusão.</dd>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Buscar formação ou instituição..." autocomplete="off" aria-label="Buscar formação ou instituição">
         </div>
-        <div>
-          <dt>Aplicação prática</dt>
-          <dd>Horas de estudo e desenvolvimento autodeclaradas, sem certificado. A comprovação está nos projetos publicados na <a href="https://cognivus.com.br/aplicacoes.html" target="_blank" rel="noopener">Cognivus</a> e no <a href="https://github.com/lucianoadm" target="_blank" rel="noopener">GitHub</a>.</dd>
+        <button class="btn active" id="orbitBtn" type="button" title="Rotação orbital 3D">Órbita</button>
+        <button class="btn active" id="radarBtn" type="button" title="Varredura automática de evidências">Radar</button>
+        <a class="btn btn--ext" href="https://cognivus.com.br/" target="_blank" rel="noopener">Cognivus ↗</a>
+        <a class="btn btn--ext" href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Lattes ↗</a>
+      </div>
+    </header>
+
+    <!-- MODO 1: COCKPIT 3D DE 7 PAINÉIS -->
+    <main id="main" class="grid" aria-label="Cockpit 3D de capacidades e formação">
+      <section class="pn p-graph" aria-label="Constelação 3D de capacidades">
+        <div class="pn-h">
+          <span><i>01</i>CONSTELAÇÃO 3D // 6 EIXOS &amp; EVIDÊNCIAS</span>
+          <em><span id="expCount">0/0</span> registros · clique p/ inspecionar</em>
         </div>
-      </dl>
+        <div class="split">
+          <ul class="exp" id="expList" aria-label="Lista de evidências"></ul>
+          <div class="stage" id="stageWrap">
+            <canvas id="universe-canvas" aria-label="Esfera 3D interativa com os 6 eixos e evidências de Luciano P. de Moura"></canvas>
+
+            <button type="button" class="hud-callout" id="hudCallout" title="Clique para abrir o inspetor detalhado">
+              <span class="hud-tag" id="hudTag">EIXO 01</span>
+              <span class="hud-name" id="hudName">Inicializando radar…</span>
+              <span class="hud-act">/ DETALHES ↗</span>
+            </button>
+
+            <div class="hint">arraste p/ girar · scroll zoom · duplo clique abre fonte</div>
+
+            <div class="stage-bottom-bar">
+              <div class="status-pills" id="statusFilterBar" role="group" aria-label="Filtrar por status">
+                <button type="button" class="status-pill active" data-filter="todos">Todos</button>
+                <button type="button" class="status-pill" data-filter="concluido"><i class="dot dot--concluido"></i>Concluídos</button>
+                <button type="button" class="status-pill" data-filter="andamento"><i class="dot dot--andamento"></i>Em andamento</button>
+                <button type="button" class="status-pill" data-filter="pratico"><i class="dot dot--pratico"></i>Prática</button>
+              </div>
+              <div class="cluster-strip" id="axisBar" aria-label="Filtrar por eixo"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn p-flow" aria-label="Sinergias interdisciplinares">
+        <div class="pn-h">
+          <span><i>02</i>SINERGIAS &amp; TELEMETRIA</span>
+          <em>clique no eixo p/ filtrar</em>
+        </div>
+        <div class="pn-b">
+          <div class="flow" id="flowBox"></div>
+          <div class="sub">FOCO ATIVO DO RADAR</div>
+          <ol class="code" id="focusCode"></ol>
+        </div>
+      </section>
+
+      <section class="pn p-bars" aria-label="Carga e matriz de sinergia">
+        <div class="pn-h">
+          <span><i>03</i>CARGA POR EIXO &amp; MATRIZ 6×6</span>
+          <em>clique para focar</em>
+        </div>
+        <div class="pn-b">
+          <div class="two">
+            <ul class="bars" id="axisHoursBars"></ul>
+            <div>
+              <div class="mx" id="synergyMatrix"></div>
+              <p class="cap">acoplamento entre os 6 eixos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn p-log" aria-label="Log de auditoria de evidências">
+        <div class="pn-h">
+          <span><i>04</i>AUDITORIA &amp; STREAM DE EVIDÊNCIAS</span>
+          <em><span id="scrollStatusLabel">AUTO-SCROLL ATIVO</span> · clique para voar em 3D</em>
+        </div>
+        <div class="logrow">
+          <div class="log-dock" id="logDock">
+            <div class="log-stream-viewport" id="logViewport">
+              <ul class="log-list" id="logList"></ul>
+            </div>
+          </div>
+          <div class="side">
+            <div>
+              <div class="sub" style="margin-top:0">MOTOR 3D</div>
+              <ul class="chk" id="chk"></ul>
+            </div>
+            <div class="led-panel">
+              <div class="led-title"><span>CICLO RADAR</span><span id="segCap">ATIVO</span></div>
+              <div class="seg" id="seg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn p-rec" aria-label="Consolidação e acessos oficiais">
+        <div class="pn-h">
+          <span><i>05</i>AUDITABILIDADE &amp; FONTES</span>
+          <em>esmeralda = concluído</em>
+        </div>
+        <div class="pn-b">
+          <div class="p5-grid">
+            <div class="spoke-wrap">
+              <svg id="spokeGauge" viewBox="0 0 120 120" aria-label="Percentual de registros com fonte oficial ou conclusão"></svg>
+              <p class="cap" id="gaugeCap" style="text-align:center">—</p>
+            </div>
+            <div class="rec-scroll">
+              <ol class="code" id="highlightsList"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn p-gauge" aria-label="Densidade por eixo e pulso">
+        <div class="pn-h">
+          <span><i>06</i>DENSIDADE POR EIXO &amp; PULSO</span>
+          <em>clique na barra p/ filtrar</em>
+        </div>
+        <div class="pn-b">
+          <div class="p6-wrap">
+            <div class="combo-stage">
+              <div class="clb" id="clBars"></div>
+              <svg class="wave-overlay" viewBox="0 0 240 100" preserveAspectRatio="none">
+                <path id="wave" d=""/>
+                <circle id="waveDot" cx="232" cy="50" r="3.4" fill="#F5D27E" stroke="#160C08" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="p6-foot">
+              <span id="p6Note">6 eixos integrados</span>
+              <span><strong>LIVE</strong> · 60 FPS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn p-rad" aria-label="Evidências do eixo em foco">
+        <div class="pn-h">
+          <span><i>07</i>EVIDÊNCIAS DO EIXO</span>
+          <em id="radTitle">—</em>
+        </div>
+        <div class="pn-b">
+          <div class="p7-wrap">
+            <div class="step-tabs" id="radTabs"></div>
+            <div class="p7-body">
+              <ul class="rad-rows" id="radRows"></ul>
+              <div class="rad" id="radBox"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODO 2: LISTA COMPLETA & NOTA METODOLÓGICA -->
+    <section id="listView" class="list-view" aria-label="Lista completa de evidências e critérios metodológicos" hidden>
+      <div class="list-view-head">
+        <div>
+          <span class="list-eyebrow">Visão Estruturada · Leitura Linear &amp; Auditoria</span>
+          <h2>Todas as Evidências por Eixo</h2>
+          <p id="listSummaryText">Lista consolidada a partir do acervo oficial.</p>
+        </div>
+        <button type="button" class="btn active" id="backToCockpitBtn">Abrir Cockpit 3D →</button>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="status-pills" id="listStatusBar" role="group" aria-label="Filtrar lista por status">
+          <button type="button" class="status-pill active" data-filter="todos">Todos</button>
+          <button type="button" class="status-pill" data-filter="concluido"><i class="dot dot--concluido"></i>Concluídos</button>
+          <button type="button" class="status-pill" data-filter="andamento"><i class="dot dot--andamento"></i>Em andamento</button>
+          <button type="button" class="status-pill" data-filter="pratico"><i class="dot dot--pratico"></i>Prática</button>
+        </div>
+        <span class="list-mobile-note" id="listMobileNote" hidden>Modo linear ativado automaticamente para telas compactas.</span>
+      </div>
+
+      <div id="eixosListContainer"></div>
+
+      <section class="reading-box" aria-labelledby="leitura-title">
+        <h3 id="leitura-title">Critérios de leitura e transparência</h3>
+        <dl class="reading-grid">
+          <div>
+            <dt class="st-emerald">Concluído (Esmeralda)</dt>
+            <dd>Graduações, pós-graduações e certificações finalizadas com diploma ou certificado formal. Integram integralmente a carga horária concluída.</dd>
+          </div>
+          <div>
+            <dt class="st-terra">Em andamento (Terracota)</dt>
+            <dd>Formação superior e atuação institucional em curso. Por rigor metodológico, a carga horária do Bacharelado em Direito é exibida à parte até a conclusão.</dd>
+          </div>
+          <div>
+            <dt class="st-gold">Prática &amp; Atuação (Ouro)</dt>
+            <dd>Experiência executiva industrial/pública e horas autodeclaradas de engenharia de sistemas, verificáveis na <a href="https://cognivus.com.br/aplicacoes.html" target="_blank" rel="noopener">Cognivus</a>, no <a href="https://github.com/lucianoadm" target="_blank" rel="noopener">GitHub</a> e no <a href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">LinkedIn</a>.</dd>
+          </div>
+        </dl>
+      </section>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Rodapé">
-        <ul>
-          <li><a href="index.html">Portfólio</a></li>
-          <li><a href="https://cognivus.com.br/governanca.html" target="_blank" rel="noopener">Governança e privacidade</a></li>
-        </ul>
-      </nav>
-      <p>&copy; 2026 Luciano P. de Moura. Todos os direitos reservados.</p>
+    <footer class="footer-bar">
+      <div class="footer-legend">
+        <span><i class="dot dot--concluido"></i>Concluído</span>
+        <span><i class="dot dot--andamento"></i>Em andamento</span>
+        <span><i class="dot dot--pratico"></i>Prática / Atuação</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Portfólio</a>
+        <a href="https://cognivus.com.br/" target="_blank" rel="noopener">Cognivus</a>
+        <a href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Lattes</a>
+        <a href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="pilar.html">A Hexalogia</a>
+        <a href="https://cognivus.com.br/governanca.html" target="_blank" rel="noopener">Governança &amp; LGPD</a>
+      </div>
+      <span class="footer-copy">© 2026 COGNIVUS Ecosystem · Luciano P. de Moura</span>
+    </footer>
+  </div>
+
+  <aside class="inspector" id="inspector" aria-label="Detalhes da evidência selecionada">
+    <div class="inspector-top">
+      <div class="inspector-badges" id="inspBadges"></div>
+      <button class="close-btn" id="closeInspector" type="button" aria-label="Fechar inspetor">×</button>
     </div>
-  </footer>
+    <h2 id="inspTitle">—</h2>
+    <p class="inspector-inst" id="inspInst">—</p>
+    <p class="inspector-summary" id="inspSummary">—</p>
+    <div class="inspector-meta" id="inspMeta"></div>
+    <a class="open-page-btn" id="inspLink" href="#" target="_blank" rel="noopener">Abrir Fonte Oficial ↗</a>
+
+    <div>
+      <div class="section-label">Fontes &amp; Acessos do Eixo</div>
+      <div class="tag-list" id="inspAxisLinks"></div>
+    </div>
+
+    <div>
+      <div class="section-label">Sinergias &amp; Evidências Relacionadas</div>
+      <div class="corr-list" id="inspRelated"></div>
+    </div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip">
+    <div class="tooltip-title" id="tipTitle"></div>
+    <div class="tooltip-sub" id="tipSub"></div>
+  </div>
+
+  <noscript>
+    <p style="padding:20px;color:#F5D27E;font-family:monospace">Este Mapa Vivo 3D requer JavaScript habilitado para renderizar os 6 eixos e indicadores.</p>
+  </noscript>
 
   <script src="js/formacao-data.js" defer></script>
   <script src="js/dashboard.js" defer></script>

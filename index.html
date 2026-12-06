@@ -1,30 +1,37 @@
 <!DOCTYPE html>
 <!--
-    SISTEMA: Portfólio Pessoal
-    VERSÃO: v10.0.4 — página única, ecossistema animado
-    STACK: HTML5, CSS3, JavaScript (vanilla), Firebase Firestore (contagem de acessos)
-    AUTOR: Luciano P. de Moura
+===============================================================================
+PROJETO:      Portfólio Pessoal — Ecossistema COGNIVUS
+ARQUIVO:      index.html
+VERSÃO:       12.1.0 (Editorial Enxuto · Sem Redundâncias · Paleta v12)
+DATA:         2026-12-06
+AUTOR:        Luciano P. de Moura (COGNIVUS)
+STACK:        HTML5, CSS3 (css/portfolio-v12.css), JS (js/main.js, js/analytics.js)
+DESCRIÇÃO:    Índice executivo e acadêmico de Luciano P. de Moura com texto
+              enxuto, Dossiê de Credenciais, acesso ao Cockpit 3D (dashboard.html)
+              e preservação integral de A Hexalogia (pilar.html).
+===============================================================================
 -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luciano P. de Moura | Sistemas de dados e IA para o meio jurídico e corporativo</title>
-  <meta name="description" content="Administrador com MBA, especialista em Jurimetria e desenvolvedor Python. Projeto e construo aplicações de dados e IA para o meio jurídico e corporativo, da interface à infraestrutura.">
+  <title>Luciano P. de Moura | Gestão, Direito, Jurimetria e Sistemas de IA</title>
+  <meta name="description" content="Acervo executivo e acadêmico de Luciano P. de Moura: gestão de negócios, Direito, Jurimetria, ciência de dados e arquitetura de sistemas no ecossistema Cognivus.">
   <meta name="author" content="Luciano P. de Moura">
   <link rel="canonical" href="https://luciano.cognivus.com.br/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" content="#071120">
+  <meta name="theme-color" content="#0B0807">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://luciano.cognivus.com.br/">
-  <meta property="og:title" content="Luciano P. de Moura | Sistemas de dados e IA para o meio jurídico">
-  <meta property="og:description" content="Do problema jurídico ao sistema no ar: aplicações de dados e IA, da interface à infraestrutura.">
+  <meta property="og:title" content="Luciano P. de Moura | Gestão, Direito, Jurimetria e Sistemas de IA">
+  <meta property="og:description" content="Síntese de trajetória, pesquisa científica, jurimetria e arquitetura de sistemas auditáveis no ecossistema Cognivus.">
   <meta property="og:image" content="https://luciano.cognivus.com.br/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio-v12.css">
 
   <script type="application/ld+json">
   {
@@ -32,52 +39,53 @@
     "@type": "Person",
     "name": "Luciano P. de Moura",
     "url": "https://luciano.cognivus.com.br/",
-    "jobTitle": "Desenvolvedor de sistemas de dados e IA",
+    "jobTitle": "Especialista em Jurimetria, Gestão e Arquitetura de Sistemas de Dados e IA",
     "sameAs": [
-      "https://github.com/lucianoadm",
+      "https://cognivus.com.br/",
       "https://www.linkedin.com/in/luciano-moura-cognivus",
-      "http://lattes.cnpq.br/9239342165420617"
+      "http://lattes.cnpq.br/9239342165420617",
+      "https://github.com/lucianoadm"
     ],
-    "knowsAbout": ["Python", "Streamlit", "Firebase", "Jurimetria", "Business Intelligence", "Engenharia de prompts", "LGPD"]
+    "knowsAbout": ["Gestão de Negócios", "Jurimetria", "Direito", "Python", "Business Intelligence", "Governança de Dados", "LGPD", "IA Generativa"]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <!-- Ícones reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
   </svg>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#topo">Luciano P. de Moura</a>
+      <a class="brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">LM</span>
+        <span>Luciano P. de Moura</span>
+      </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Principal">
         <ul>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#como-trabalho">Como trabalho</a></li>
-          <li><a href="#entregaveis">Soluções Corporativas</a></li>
-          <li><a href="#competencias">Competências</a></li>
-          <li><a href="#formacao">Formação</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a class="nav-highlight" href="dashboard.html">Mapa 3D</a></li>
+          <li><a href="#capacidades">Evidências</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#contato">Interlocução</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="btn" type="button" id="share-btn">
+        <button class="btn btn--subtle" type="button" id="share-btn">
           <svg aria-hidden="true"><use href="#i-share"/></svg>
           Compartilhar
         </button>
-        <button class="btn nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <button class="btn btn--subtle nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
           <svg aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
-        
-        <!-- Seletor de Idiomas -->
-        <div class="lang-switcher">
+
+        <div class="lang-switcher" aria-label="Idioma">
           <a href="index.html" class="active">PT</a>
           <a href="en.html">EN</a>
           <a href="es.html">ES</a>
@@ -87,130 +95,249 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- ABERTURA EDITORIAL & DOSSIÊ -->
     <section class="hero" id="topo" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <h1 id="hero-title">Do problema jurídico ao sistema no ar.</h1>
+            <span class="eyebrow">Gestão · Direito · Jurimetria · Sistemas de IA</span>
+            <h1 id="hero-title">Rigor analítico entre <em>negócios, Direito</em> e arquitetura de sistemas.</h1>
             <p class="intro">
-              Sou <strong>Luciano P. de Moura</strong>: administrador com MBA, especialista em Jurimetria, graduando em Direito e desenvolvedor Python.
-              Projeto e construo aplicações de dados e IA para o meio jurídico e corporativo, da interface à infraestrutura.
+              <strong>Luciano P. de Moura</strong> — interseção entre maturidade operacional, prática jurídica no contencioso público e engenharia de dados no ecossistema <strong>Cognivus</strong>. Cada frente documentada abaixo remete diretamente à sua fonte oficial de verificação.
             </p>
             <div class="hero-actions">
-              <a class="btn btn--primary" href="#projetos">Ver projetos</a>
-              <a class="btn" href="#contato">Falar comigo</a>
+              <a class="btn btn--primary" href="dashboard.html">
+                <svg aria-hidden="true"><use href="#i-compass"/></svg>
+                Explorar Mapa 3D
+              </a>
+              <a class="btn" href="https://cognivus.com.br/" target="_blank" rel="noopener">
+                Ecossistema Cognivus
+                <svg aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+              <a class="btn btn--subtle" href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">
+                Currículo Lattes
+                <svg aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
             </div>
           </div>
 
-          <figure class="video-frame">
-            <video controls muted loop playsinline autoplay preload="metadata" aria-label="Demonstração da plataforma Cognivus">
-              <source src="cognivus.mp4" type="video/mp4">
-              Seu navegador não reproduz vídeo. Conheça a plataforma em cognivus.com.br.
-            </video>
-            <figcaption>A plataforma Cognivus em funcionamento.</figcaption>
-          </figure>
+          <aside class="dossier-card" aria-label="Credenciais e registros oficiais">
+            <div class="dossier-head">
+              <img src="luciano.jpg" width="160" height="160" alt="Retrato de Luciano P. de Moura" decoding="async">
+              <div>
+                <span class="dossier-kicker">Registro Profissional &amp; Acadêmico</span>
+                <strong>Luciano P. de Moura</strong>
+                <span>Taubaté, SP · Ecossistema COGNIVUS</span>
+              </div>
+            </div>
+
+            <dl class="dossier-list">
+              <div>
+                <dt>Marca &amp; Software</dt>
+                <dd>COGNIVUS · Registrado no INPI</dd>
+              </div>
+              <div>
+                <dt>Setor Público</dt>
+                <dd>Contencioso Geral · PGE-SP</dd>
+              </div>
+              <div>
+                <dt>Pesquisa</dt>
+                <dd>Jurimetria, Causalidade &amp; XAI</dd>
+              </div>
+              <div>
+                <dt>Acervo Auditável</dt>
+                <dd>6 eixos · 50 evidências</dd>
+              </div>
+            </dl>
+
+            <div class="dossier-links" aria-label="Ambientes oficiais">
+              <a href="https://cognivus.com.br/" target="_blank" rel="noopener">cognivus.com.br ↗</a>
+              <a href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Lattes CNPq ↗</a>
+              <a href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://github.com/lucianoadm" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </aside>
         </div>
 
-        <dl class="facts" aria-label="Formação em resumo">
-          <div><dt>Administração</dt><dd>Bacharelado concluído</dd></div>
-          <div><dt>Gestão de Negócios e Marketing</dt><dd>MBA Executivo concluído</dd></div>
-          <div><dt>Jurimetria</dt><dd>Pós-graduação concluída</dd></div>
-          <div><dt>Direito</dt><dd class="is-ongoing">Graduação em andamento</dd></div>
+        <dl class="facts" aria-label="Síntese de formação">
+          <div>
+            <dt>Administração</dt>
+            <dd class="is-done">Bacharelado concluído · 3.150h</dd>
+          </div>
+          <div>
+            <dt>MBA Executivo</dt>
+            <dd class="is-done">Negócios e Marketing · 600h</dd>
+          </div>
+          <div>
+            <dt>Jurimetria</dt>
+            <dd class="is-done">Especialização concluída · 420h</dd>
+          </div>
+          <div>
+            <dt>Direito</dt>
+            <dd class="is-ongoing">Graduação em curso · 3.700h à parte</dd>
+          </div>
         </dl>
       </div>
     </section>
 
-    <!-- PROJETOS -->
-    <section class="section" id="projetos" aria-labelledby="projetos-title">
+    <!-- PORTAL DO MAPA VIVO 3D -->
+    <section class="section" id="mapa-portal" aria-labelledby="portal-title">
       <div class="wrap">
-        <h2 id="projetos-title">Projetos</h2>
-        <p class="lead">
-          Aplicações da plataforma <a href="https://cognivus.com.br/" target="_blank" rel="noopener">Cognivus</a>, cada uma com link para abrir e testar.
-        </p>
+        <div class="portal-card">
+          <div>
+            <span class="eyebrow">Arquitetura Cognitiva · Cockpit 3D</span>
+            <h2 id="portal-title">Mapa de Capacidades, Formação e Evidências</h2>
+            <p>
+              Navegue pelos seis eixos integrados em visualização tridimensional ou em lista estruturada, filtre por status de conclusão e acesse diretamente cada credencial, sistema publicado ou produção científica.
+            </p>
 
-        <div class="project-list">
-          <article class="project">
-            <div>
-              <h3>Treinador de Termos</h3>
-              <ul class="tags" aria-label="Áreas">
-                <li>Direito</li><li>Aprendizagem adaptativa</li>
-              </ul>
+            <div class="portal-chips" aria-label="Acesso direto aos eixos do mapa">
+              <a class="portal-chip" href="dashboard.html#eixo-1"><span>01</span> Gestão &amp; Operações</a>
+              <a class="portal-chip" href="dashboard.html#eixo-2"><span>02</span> Jurimetria &amp; BI</a>
+              <a class="portal-chip" href="dashboard.html#eixo-3"><span>03</span> IA &amp; Cognição</a>
+              <a class="portal-chip" href="dashboard.html#eixo-4"><span>04</span> Engenharia &amp; Cloud</a>
+              <a class="portal-chip" href="dashboard.html#eixo-5"><span>05</span> Direito &amp; Pesquisa</a>
+              <a class="portal-chip" href="dashboard.html#eixo-6"><span>06</span> Comunicação &amp; Ensino</a>
             </div>
-            <div>
-              <p>Quiz para dominar o vocabulário jurídico. Tem três níveis de dificuldade, modo &ldquo;Complete a Frase&rdquo;, curva de aprendizado e um dashboard analítico do desempenho.</p>
-              <a class="link" href="https://treinador-termos.cognivus.com.br/" target="_blank" rel="noopener">
-                Abrir o Treinador de Termos <svg aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </article>
 
-          <article class="project">
-            <div>
-              <h3>LexMetric</h3>
-              <ul class="tags" aria-label="Áreas">
-                <li>Jurimetria</li><li>Repetição espaçada</li>
-              </ul>
-            </div>
-            <div>
-              <p>Quiz de jurimetria guiado por dados. Usa repetição espaçada para fixar conceitos jurídicos e estatísticos e mostra o seu nível em cada tema num radar de proficiência.</p>
-              <a class="link" href="https://lexmetric.cognivus.com.br/" target="_blank" rel="noopener">
-                Abrir o LexMetric <svg aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </article>
+            <a class="btn btn--primary" href="dashboard.html">
+              Abrir Cockpit 3D Completo
+              <svg aria-hidden="true"><use href="#i-compass"/></svg>
+            </a>
 
-          <article class="project">
-            <div>
-              <h3>Axion Rhetorical</h3>
-              <ul class="tags" aria-label="Áreas">
-                <li>Argumentação</li><li>Raciocínio analítico</li>
-              </ul>
+            <div class="portal-metrics" aria-label="Indicadores consolidados">
+              <div><strong>6 eixos</strong><span>arquitetura integrada</span></div>
+              <div><strong>50 registros</strong><span>evidências auditáveis</span></div>
+              <div><strong>+5.300h</strong><span>formação formal concluída</span></div>
+              <div><strong>+1.500h</strong><span>prática em sistemas e dados</span></div>
             </div>
-            <div>
-              <p>Ecossistema para treinar raciocínio dialético e rigor analítico, pensado como uma &ldquo;esgrima intelectual&rdquo; para quem argumenta profissionalmente.</p>
-              <a class="link" href="https://axionrethorical.cognivus.com.br/" target="_blank" rel="noopener">
-                Abrir o Axion Rhetorical <svg aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </article>
+          </div>
 
-          <article class="project">
-            <div>
-              <h3>CoreMaster</h3>
-              <ul class="tags" aria-label="Áreas">
-                <li>Jurimetria</li><li>Automação</li>
-              </ul>
-            </div>
-            <div>
-              <p>Sistema modular de análise jurimétrica e automação de rotinas intelectuais, base para os demais módulos analíticos da Cognivus.</p>
-              <a class="link" href="https://coremaster.cognivus.com.br/" target="_blank" rel="noopener">
-                Abrir o CoreMaster <svg aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </article>
+          <div class="portal-visual">
+            <a class="portal-canvas-link" href="dashboard.html" aria-label="Abrir Mapa Vivo 3D de Capacidades">
+              <canvas id="portal-canvas" aria-hidden="true"></canvas>
+              <span class="portal-canvas-badge">Explorar Cockpit 3D &nearr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- COMO TRABALHO -->
-    <section class="section" id="como-trabalho" aria-labelledby="trabalho-title">
+    <!-- CAPACIDADES ENTREGUES & ROTEAMENTO OFICIAL -->
+    <section class="section" id="capacidades" aria-labelledby="cap-title">
       <div class="wrap">
-        <h2 id="trabalho-title">Como trabalho</h2>
-        <p class="lead">Atuo como contribuidor individual de alto impacto: assumo um produto do começo ao fim e me integro a equipes quando o escopo pede.</p>
+        <div class="section-head">
+          <span class="eyebrow">Capacidades &amp; Evidências</span>
+          <h2 id="cap-title">Onde cada entrega vive na prática</h2>
+          <p class="lead">
+            Acesso direto aos ambientes oficiais onde os sistemas, estudos científicos e registros institucionais permanecem publicados.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div>
+              <div class="cap-index">
+                <span class="cap-num">01 / ECOSSISTEMA TECNOLÓGICO</span>
+                <span class="cap-tag">Sistemas &amp; IA</span>
+              </div>
+              <h3>Arquitetura de Dados, Jurimetria e Sistemas Cognitivos</h3>
+              <p>
+                Aplicações desenvolvidas em ciclo completo (Python, Streamlit, JavaScript e Firebase), combinando modelagem estatística, orquestração multi-agentes e interfaces analíticas em produção.
+              </p>
+            </div>
+            <div class="cap-links">
+              <a class="cap-link" href="https://cognivus.com.br/aplicacoes.html" target="_blank" rel="noopener">Catálogo Cognivus <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://coremaster.cognivus.com.br/" target="_blank" rel="noopener">CoreMaster <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://lexmetric.cognivus.com.br/" target="_blank" rel="noopener">LexMetric <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://axionrethorical.cognivus.com.br/" target="_blank" rel="noopener">Axion Rhetorical <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div>
+              <div class="cap-index">
+                <span class="cap-num">02 / RIGOR JURÍDICO E ACADÊMICO</span>
+                <span class="cap-tag">Direito &amp; Ciência</span>
+              </div>
+              <h3>Pesquisa em Jurimetria, Causalidade e Direito Público</h3>
+              <p>
+                Produção científica sobre inferência baseada em dados, modelos preditivos explicáveis (XAI) e riscos regulatórios, articulada à atuação prática no contencioso estatal.
+              </p>
+            </div>
+            <div class="cap-links">
+              <a class="cap-link" href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Currículo Lattes <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://cognivus.com.br/producao-cientifica.html" target="_blank" rel="noopener">Produção Científica <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="dashboard.html#eixo-5">Ver no Mapa &rarr;</a>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div>
+              <div class="cap-index">
+                <span class="cap-num">03 / MATURIDADE DE NEGÓCIOS</span>
+                <span class="cap-tag">Gestão &amp; Operações</span>
+              </div>
+              <h3>Gestão Industrial, Processos, Qualidade e Liderança</h3>
+              <p>
+                Liderança em ambientes industriais de alta complexidade (SMT, 3 turnos, gestão indireta de +100 colaboradores), Qualidade/ISO, PCP, suprimentos públicos, presidência de CIPA e docência.
+              </p>
+            </div>
+            <div class="cap-links">
+              <a class="cap-link" href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">Histórico no LinkedIn <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://escola.cognivus.com.br/" target="_blank" rel="noopener">Escola Cognivus <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="dashboard.html#eixo-1">Ver no Mapa &rarr;</a>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div>
+              <div class="cap-index">
+                <span class="cap-num">04 / CONFORMIDADE &amp; ENGENHARIA</span>
+                <span class="cap-tag">Governança &amp; LGPD</span>
+              </div>
+              <h3>IA Auditável, Privacy by Design e Infraestrutura</h3>
+              <p>
+                Protocolos de governança de dados, adequação à LGPD, transparência algorítmica com supervisão humana obrigatória (Human-in-the-Loop) e rastreabilidade documental de código.
+              </p>
+            </div>
+            <div class="cap-links">
+              <a class="cap-link" href="https://cognivus.com.br/governanca.html" target="_blank" rel="noopener">Governança Cognivus <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://github.com/lucianoadm" target="_blank" rel="noopener">Repositórios GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="cap-link" href="https://verify.skilljar.com/c/8gjprkrqmtxn" target="_blank" rel="noopener">Anthropic 4D <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <p class="cap-note">
+          Para aprofundamento técnico sobre qualquer arquitetura, estudo aplicado ou documentação de projeto, utilize o canal institucional abaixo.
+        </p>
+      </div>
+    </section>
+
+    <!-- MÉTODO & FUNDAMENTO -->
+    <section class="section" id="metodo" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Postura &amp; Método</span>
+          <h2 id="metodo-title">Como estruturo problemas complexos</h2>
+          <p class="lead">
+            Da vivência concreta no chão de fábrica e na administração pública à modelagem estatística e jurídica — método antes de ferramenta.
+          </p>
+        </div>
 
         <div class="principles">
           <div>
-            <h3>Ciclo completo</h3>
-            <p>Cuido da interface, da persistência de dados e da lógica analítica. Com Python, Streamlit e Firebase, um produto vai da ideia ao ar sem esperar por repasses entre áreas.</p>
+            <h3>Começo pelo problema real</h3>
+            <p>Operação industrial e prática jurídica impõem uma disciplina clara: primeiro compreender o risco regulatório, o gargalo de processo e o impacto decisório; só então escolher a arquitetura tecnológica.</p>
           </div>
           <div>
-            <h3>IA com supervisão humana</h3>
-            <p>Uso IA como ferramenta de desenvolvimento e como parte dos produtos, sempre com revisão humana. Onde há dependência de APIs externas, desenho fallback para que a falha de um provedor não derrube o serviço.</p>
+            <h3>Ciclo completo de entrega</h3>
+            <p>Atuação da modelagem analítica à interface, persistência em nuvem e governança documental — reduzindo fricção entre estratégia de negócio, área jurídica e engenharia.</p>
           </div>
           <div>
-            <h3>Começo pelo problema</h3>
-            <p>Administração, MBA e Direito me levam a partir da dor do negócio e do risco regulatório, e só depois escolher a tecnologia.</p>
+            <h3>IA com discernimento humano</h3>
+            <p>Modelos generativos operam com delimitação de escopo, saída estruturada, fallback resiliente e auditoria humana obrigatória. Tecnologia acelera; responsabilidade permanece humana.</p>
           </div>
         </div>
 
@@ -218,86 +345,46 @@
           <p>O dado é passado, o processo é presente e a decisão é futuro.</p>
         </blockquote>
 
-        <!-- LINK PARA O MANIFESTO PESSOAL / HEXALOGIA -->
-        <div style="margin-top: 40px; padding: 25px; background: rgba(7, 17, 32, 0.4); border: 1px solid var(--border); border-radius: 8px; text-align: center;">
-            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;">Para além do rigor executivo e acadêmico, o arcabouço cognitivo e espiritual que estrutura esta caminhada possui um alicerce mais profundo.</p>
-            <a href="pilar.html" class="btn btn--outline" style="border-color: var(--accent); color: var(--accent);">
-                COGNIVUS: Dashboard Cognitivo <svg aria-hidden="true"><use href="#i-external"/></svg>
-            </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SOLUÇÕES CORPORATIVAS -->
-    <section class="section" id="entregaveis" aria-labelledby="entregaveis-title">
-      <div class="wrap">
-        <h2 id="entregaveis-title">O que eu construo para a sua operação</h2>
-        <p class="lead">Tradução direta de como aplico minha stack técnica e jurídica para resolver gargalos críticos em departamentos corporativos.</p>
-
-        <div class="matrix">
-          <article class="matrix-row">
-            <h3>1. Dashboards de Jurimetria e Predição de Risco</h3>
-            <p><span class="label">O Problema</span>Decisões jurídicas baseadas em intuição e planilhas desconexas que não escalam.</p>
-            <p><span class="label">A Entrega</span>Painéis interativos (Python/Streamlit) que conectam sua base de dados histórica para mapear tendências, prever riscos de litígio e orientar o provisionamento financeiro com dados exatos.</p>
-          </article>
-
-          <article class="matrix-row">
-            <h3>2. Integração de IA Segura (Privacy by Design)</h3>
-            <p><span class="label">O Problema</span>Uso de IAs públicas ("caixa-preta") por colaboradores, gerando risco de vazamento de dados sensíveis e passivos de LGPD.</p>
-            <p><span class="label">A Entrega</span>Arquitetura de soluções de Inteligência Artificial Generativa sob medida, utilizando APIs seguras e IA Explicável (XAI) para garantir conformidade regulatória total (Art. 20 da LGPD).</p>
-          </article>
-
-          <article class="matrix-row">
-            <h3>3. Automação de Rotinas de Compliance</h3>
-            <p><span class="label">O Problema</span>Horas faturáveis desperdiçadas com triagem manual de documentos, auditorias repetitivas e elaboração de relatórios.</p>
-            <p><span class="label">A Entrega</span>Engenharia de pipelines de dados que extraem, transformam e carregam (ETL) informações, criando fluxos autônomos que liberam a sua equipe para atuar apenas na estratégia.</p>
-          </article>
+        <!-- ACESSO PRESERVADO À ESSÊNCIA DOS PILARES (pilar.html) — INTACTO -->
+        <div class="pilar-bridge">
+          <p>
+            Para além do rigor executivo, jurídico e acadêmico, o arcabouço cognitivo e espiritual que sustenta esta caminhada possui um alicerce próprio — preservado em <strong>A Hexalogia</strong>.
+          </p>
+          <a href="pilar.html" class="btn btn--terracotta">
+            COGNIVUS: Alicerce &amp; Pilares
+            <svg aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- FORMAÇÃO -->
-    <section class="section" id="formacao" aria-labelledby="formacao-title">
-      <div class="wrap">
-        <h2 id="formacao-title">Formação</h2>
-        <p class="lead">Formação acadêmica principal. O painel completo separa o que está concluído, o que está em andamento e o que é prática autodeclarada.</p>
-
-        <dl class="edu">
-          <div>
-            <dt>Bacharelado em Administração de Empresas</dt>
-            <dd>Faculdade Dehoniana &middot; <span class="status status--concluido">Concluído</span></dd>
-          </div>
-          <div>
-            <dt>MBA Executivo em Gestão de Negócios e Marketing</dt>
-            <dd>Faculdade Cândido Mendes &middot; <span class="status status--concluido">Concluído</span></dd>
-          </div>
-          <div>
-            <dt>Pós-graduação em Jurimetria - Ciência de Dados Aplicada ao Direito</dt>
-            <dd>Faculdade Unyleya &middot; <span class="status status--concluido">Concluído</span></dd>
-          </div>
-          <div>
-            <dt>Bacharelado em Direito</dt>
-            <dd>Faculdade Anhanguera de Taubaté &middot; <span class="status status--andamento">Em andamento</span></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- CONTATO -->
+    <!-- INTERLOCUÇÃO -->
     <section class="section" id="contato" aria-labelledby="contato-title">
       <div class="wrap">
-        <div class="contact">
-          <img src="luciano.jpg" width="320" height="320" alt="Retrato de Luciano P. de Moura" loading="lazy" decoding="async">
+        <div class="contact contact--editorial">
           <div>
-            <h2 id="contato-title">Vamos conversar</h2>
-            <p>Para propostas de trabalho, projetos ou parcerias, me chame pelo LinkedIn ou consulte minha trajetória acadêmica no Lattes. Para demandas de consultoria, use o contato da Cognivus.</p>
-            <div class="contact-actions">
-              <a class="btn btn--primary" href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="btn" href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Currículo Lattes</a>
-              <a class="btn" href="https://github.com/lucianoadm" target="_blank" rel="noopener">GitHub</a>
-              <a class="btn" href="https://cognivus.com.br/consultoria.html" target="_blank" rel="noopener">Consultoria Cognivus</a>
-            </div>
+            <span class="eyebrow">Interlocução Direta</span>
+            <h2 id="contato-title">Diálogo técnico, acadêmico ou institucional</h2>
+            <p>
+              Para intercâmbio sobre jurimetria, arquitetura de sistemas de dados, pesquisa aplicada ou detalhamento das entregas deste acervo, acione o contato direto pelo LinkedIn.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn--primary" href="https://www.linkedin.com/in/luciano-moura-cognivus" target="_blank" rel="noopener">
+              LinkedIn <svg aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <a class="btn" href="https://cognivus.com.br/" target="_blank" rel="noopener">
+              Cognivus <svg aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <a class="btn btn--subtle" href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">
+              Lattes <svg aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <a class="btn btn--subtle" href="https://github.com/lucianoadm" target="_blank" rel="noopener">
+              GitHub <svg aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <a class="btn btn--subtle" href="dashboard.html">
+              Mapa 3D
+            </a>
           </div>
         </div>
       </div>
@@ -308,14 +395,17 @@
     <div class="wrap">
       <nav aria-label="Rodapé">
         <ul>
-          <li><a href="https://cognivus.com.br/governanca.html" target="_blank" rel="noopener">Governança e privacidade</a></li>
+          <li><a href="dashboard.html">Mapa 3D de Capacidades</a></li>
+          <li><a href="https://cognivus.com.br/" target="_blank" rel="noopener">Ecossistema Cognivus</a></li>
           <li><a href="http://lattes.cnpq.br/9239342165420617" target="_blank" rel="noopener">Currículo Lattes</a></li>
-          <li><a href="dashboard.html">Painel de formação</a></li>
-          <li><a href="https://cognivus.com.br/" target="_blank" rel="noopener">Cognivus</a></li>
+          <li><a href="https://cognivus.com.br/governanca.html" target="_blank" rel="noopener">Governança e privacidade</a></li>
+          <li><a href="pilar.html">A Hexalogia</a></li>
         </ul>
       </nav>
-      <p>&copy; 2026 Luciano P. de Moura. Todos os direitos reservados.</p>
-      <p>Este site grava, no Firebase (Google), apenas o nome da página e a data de cada acesso, sem dados pessoais no registro. Não carrega fontes nem ícones de terceiros. O registro é desativado se o seu navegador enviar o sinal &ldquo;Do Not Track&rdquo; ou &ldquo;Global Privacy Control&rdquo;.</p>
+      <p>&copy; 2026 COGNIVUS Ecosystem &middot; Luciano P. de Moura. Todos os direitos reservados.</p>
+      <p class="footer-privacy">
+        Este site registra no Firebase (Google) apenas o nome da página e a data de acesso, sem coleta de dados pessoais. Não carrega fontes nem ícones de terceiros. O registro é desativado automaticamente quando o navegador envia &ldquo;Do Not Track&rdquo; ou &ldquo;Global Privacy Control&rdquo;.
+      </p>
     </div>
   </footer>
 

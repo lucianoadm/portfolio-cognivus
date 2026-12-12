@@ -1,8 +1,8 @@
 /* ==========================================================================
    PROJETO:      Portfólio Pessoal & Mapa Vivo de Capacidades — COGNIVUS
    ARQUIVO:      js/dashboard.js
-   VERSÃO:       12.1.0 (Alternador Destacado 3D/Lista + Auto-Lista no Mobile)
-   DATA:         2026-12-06
+   VERSÃO:       12.2.0 (CSP Estrita · CSSOM Zero-Inline + Cockpit 3D/Lista)
+   DATA:         2026-12-11
    AUTOR:        Luciano P. de Moura (COGNIVUS)
    LINGUAGEM:    JavaScript (ES6+, zero dependências externas)
    DESCRIÇÃO:    Motor 3D esférico de 7 painéis + modo lista linear com
@@ -399,10 +399,24 @@
     const st = STATUS[node.status] || STATUS.pratico;
     const axisColor = AXIS_COLORS[node.axisId] || "#E8B95B";
 
-    el("inspBadges").innerHTML = `
-      <span class="badge" style="border-color:${axisColor};color:${axisColor}">Eixo ${esc(node.eixo.codigo)} · ${esc(node.eixo.curto)}</span>
-      <span class="badge" style="border-color:${st.color};color:${st.color}">${esc(node.kind === "pillar" ? "Pilar Integrador" : st.label)}</span>
-    `;
+    const badgesWrap = el("inspBadges");
+    badgesWrap.textContent = "";
+
+    const axisBadge = document.createElement("span");
+    axisBadge.className = "badge";
+    axisBadge.style.borderColor = axisColor;
+    axisBadge.style.color = axisColor;
+    axisBadge.textContent = `Eixo ${node.eixo.codigo} · ${node.eixo.curto}`;
+
+    const statusBadge = document.createElement("span");
+    statusBadge.className = "badge";
+    statusBadge.style.borderColor = st.color;
+    statusBadge.style.color = st.color;
+    statusBadge.textContent = node.kind === "pillar" ? "Pilar Integrador" : st.label;
+
+    badgesWrap.appendChild(axisBadge);
+    badgesWrap.appendChild(statusBadge);
+
     el("inspTitle").textContent = node.fullTitle;
     el("inspInst").textContent = node.inst;
     el("inspSummary").textContent = node.summary;
@@ -483,23 +497,61 @@
   const diff = (k, v) => (P.sig[k] === v ? false : ((P.sig[k] = v), true));
 
   function renderAxisBar() {
-    const items = [{ id: 0, label: "Todos", color: "#E8B95B" }, ...eixos.map(e => ({ id: e.id, label: `${e.codigo} ${e.curto.split(" ")[0]}`, color: AXIS_COLORS[e.id] }))];
-    el("axisBar").innerHTML = items.map(it => `
-      <button type="button" class="cluster-pill${state.activeAxis === it.id ? " active" : ""}" data-axis="${it.id}">
-        <span class="cluster-swatch" style="background:${it.color}"></span>
-        <span>${esc(it.label)}</span>
-      </button>
-    `).join("");
+    const items = [
+      { id: 0, label: "Todos", color: "#E8B95B" },
+      ...eixos.map(e => ({ id: e.id, label: `${e.codigo} ${e.curto.split(" ")[0]}`, color: AXIS_COLORS[e.id] }))
+    ];
+    const bar = el("axisBar");
+    bar.textContent = "";
+
+    items.forEach(it => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cluster-pill" + (state.activeAxis === it.id ? " active" : "");
+      btn.dataset.axis = String(it.id);
+
+      const swatch = document.createElement("span");
+      swatch.className = "cluster-swatch";
+      swatch.style.backgroundColor = it.color;
+
+      const lbl = document.createElement("span");
+      lbl.textContent = it.label;
+
+      btn.appendChild(swatch);
+      btn.appendChild(lbl);
+      bar.appendChild(btn);
+    });
   }
 
   function renderExplorer() {
     const allEv = state.nodes.filter(n => n.kind === "evidence");
     const list = allEv.filter(nodeMatches).sort((a, b) => (b.hours || 0) - (a.hours || 0));
     el("expCount").textContent = `${list.length}/${allEv.length}`;
-    el("expList").innerHTML = list.map(n => {
+
+    const ul = el("expList");
+    ul.textContent = "";
+
+    list.forEach(n => {
       const right = n.hours != null ? fmtHours(n.hours) : (STATUS[n.status] || STATUS.pratico).short;
-      return `<li data-id="${esc(n.id)}" class="${n.id === state.selectedId ? "on" : ""}" title="${esc(n.title)}"><i style="background:${n.color}"></i><span>${esc(n.title)}</span><b>${esc(right)}</b></li>`;
-    }).join("");
+      const li = document.createElement("li");
+      li.dataset.id = n.id;
+      if (n.id === state.selectedId) li.className = "on";
+      li.title = n.title;
+
+      const dot = document.createElement("i");
+      dot.style.backgroundColor = n.color;
+
+      const span = document.createElement("span");
+      span.textContent = n.title;
+
+      const b = document.createElement("b");
+      b.textContent = right;
+
+      li.appendChild(dot);
+      li.appendChild(span);
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
   }
 
   function renderFlow() {
@@ -538,13 +590,31 @@
     });
     const maxH = Math.max(1, ...totals.map(t => t.h));
 
-    el("axisHoursBars").innerHTML = totals.map(t => `
-      <li data-axis="${t.eixo.id}" class="${state.activeAxis === t.eixo.id ? "active-row" : ""}" title="${esc(t.eixo.titulo)}">
-        <span>${esc(t.eixo.codigo)} ${esc(t.eixo.curto)}</span>
-        <u><s style="width:${Math.max(12, Math.round((t.h / maxH) * 100))}%"></s></u>
-        <b>${t.h > 0 ? esc(fmtHours(t.h)) : `${t.count} ev`}</b>
-      </li>
-    `).join("");
+    const barsUl = el("axisHoursBars");
+    barsUl.textContent = "";
+
+    totals.forEach(t => {
+      const li = document.createElement("li");
+      li.dataset.axis = String(t.eixo.id);
+      if (state.activeAxis === t.eixo.id) li.className = "active-row";
+      li.title = t.eixo.titulo;
+
+      const span = document.createElement("span");
+      span.textContent = `${t.eixo.codigo} ${t.eixo.curto}`;
+
+      const u = document.createElement("u");
+      const s = document.createElement("s");
+      s.style.width = `${Math.max(12, Math.round((t.h / maxH) * 100))}%`;
+      u.appendChild(s);
+
+      const b = document.createElement("b");
+      b.textContent = t.h > 0 ? fmtHours(t.h) : `${t.count} ev`;
+
+      li.appendChild(span);
+      li.appendChild(u);
+      li.appendChild(b);
+      barsUl.appendChild(li);
+    });
 
     const synMap = new Map();
     SYNERGIES.forEach(s => {
@@ -552,26 +622,29 @@
       synMap.set(`${s.b}|${s.a}`, s);
     });
 
-    const cells = [];
+    const matrix = el("synergyMatrix");
+    matrix.textContent = "";
+
     eixos.forEach(a => {
       eixos.forEach(b => {
+        const cell = document.createElement("i");
+        cell.dataset.a = String(a.id);
+        cell.dataset.b = String(b.id);
+
         if (a.id === b.id) {
-          cells.push({ a, b, alpha: 0.24, hot: false, title: `${a.curto} (${a.itens.length} evidências)` });
+          cell.style.setProperty("--a", "0.24");
+          cell.title = `${a.curto} (${a.itens.length} evidências)`;
         } else {
           const s = synMap.get(`${a.id}|${b.id}`);
-          cells.push({
-            a, b,
-            alpha: s ? 0.85 : 0.08,
-            hot: Boolean(s),
-            title: s ? `${a.curto} ↔ ${b.curto}: ${s.label} (${Math.round(s.weight * 100)}%)` : `${a.curto} · ${b.curto}`
-          });
+          if (s) cell.className = "hot";
+          cell.style.setProperty("--a", s ? "0.85" : "0.08");
+          cell.title = s
+            ? `${a.curto} ↔ ${b.curto}: ${s.label} (${Math.round(s.weight * 100)}%)`
+            : `${a.curto} · ${b.curto}`;
         }
+        matrix.appendChild(cell);
       });
     });
-
-    el("synergyMatrix").innerHTML = cells.map(c =>
-      `<i class="${c.hot ? "hot" : ""}" data-a="${c.a.id}" data-b="${c.b.id}" style="--a:${c.alpha}" title="${esc(c.title)}"></i>`
-    ).join("");
   }
 
   function renderSpokeAndHighlights() {
@@ -607,12 +680,29 @@
 
   function renderDensityBars() {
     const mx = Math.max(1, ...eixos.map(e => e.itens.length));
-    el("clBars").innerHTML = eixos.map(e => `
-      <div class="cbar${state.activeAxis === e.id ? " is-active" : ""}" data-axis="${e.id}" title="${esc(e.titulo)}: ${e.itens.length} evidências" style="height:${Math.max(18, Math.round((e.itens.length / mx) * 100))}%;background:linear-gradient(180deg, ${AXIS_COLORS[e.id]}, #6E3422)">
-        <span class="cval">${e.itens.length}</span>
-        <span class="clbl">${esc(e.codigo)} ${esc(e.curto.split(" ")[0])}</span>
-      </div>
-    `).join("");
+    const clBars = el("clBars");
+    clBars.textContent = "";
+
+    eixos.forEach(e => {
+      const bar = document.createElement("div");
+      bar.className = "cbar" + (state.activeAxis === e.id ? " is-active" : "");
+      bar.dataset.axis = String(e.id);
+      bar.title = `${e.titulo}: ${e.itens.length} evidências`;
+      bar.style.height = `${Math.max(18, Math.round((e.itens.length / mx) * 100))}%`;
+      bar.style.background = `linear-gradient(180deg, ${AXIS_COLORS[e.id]}, #6E3422)`;
+
+      const cval = document.createElement("span");
+      cval.className = "cval";
+      cval.textContent = String(e.itens.length);
+
+      const clbl = document.createElement("span");
+      clbl.className = "clbl";
+      clbl.textContent = `${e.codigo} ${e.curto.split(" ")[0]}`;
+
+      bar.appendChild(cval);
+      bar.appendChild(clbl);
+      clBars.appendChild(bar);
+    });
 
     const top = [...eixos].sort((a, b) => b.itens.length - a.itens.length)[0];
     el("p6Note").innerHTML = top
@@ -753,9 +843,9 @@
                         <span class="ev-badge ev-badge--${esc(it.status)}">${esc(st.label)}</span>
                         <span class="ev-hours">${esc(meta)}</span>
                       </div>
-                      <h4 style="margin-top:6px">${esc(it.nome)}</h4>
-                      <div class="ev-inst" style="margin-top:3px">${esc(it.inst)}</div>
-                      <p class="ev-desc" style="margin-top:5px">${esc(it.desc)}</p>
+                      <h4>${esc(it.nome)}</h4>
+                      <div class="ev-inst">${esc(it.inst)}</div>
+                      <p class="ev-desc">${esc(it.desc)}</p>
                     </div>
                     ${it.url ? `<a class="ev-link" href="${esc(safeHref(it.url))}"${ext}>${esc(it.urlLabel || "Acessar fonte oficial")} ↗</a>` : ""}
                   </article>

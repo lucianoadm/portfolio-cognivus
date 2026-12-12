@@ -3,8 +3,8 @@
 ===============================================================================
 PROJETO:      Portfólio Pessoal & Mapa Vivo de Capacidades — COGNIVUS
 ARQUIVO:      dashboard.html
-VERSÃO:       12.1.0 (Alternador Destacado 3D/Lista + Auto-Lista no Mobile)
-DATA:         2026-12-06
+VERSÃO:       12.2.0 (CSP Estrita · Zero Inline Styles · Cockpit 3D + Lista)
+DATA:         2026-12-11
 AUTOR:        Luciano P. de Moura (COGNIVUS)
 LINGUAGEM:    HTML5 / CSS3 (css/dashboard-cockpit.css) / JS (js/formacao-data.js, js/dashboard.js)
 DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
@@ -16,6 +16,10 @@ DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none';"
+  >
   <title>Mapa Vivo 3D de Capacidades e Formação | Luciano P. de Moura</title>
   <meta name="description" content="Cockpit interativo 3D e lista auditável com os 6 eixos de formação, trajetória executiva, jurimetria, IA e sistemas entregues por Luciano P. de Moura.">
   <meta name="author" content="Luciano P. de Moura">
@@ -142,7 +146,7 @@ DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
           </div>
           <div class="side">
             <div>
-              <div class="sub" style="margin-top:0">MOTOR 3D</div>
+              <div class="sub sub-flush">MOTOR 3D</div>
               <ul class="chk" id="chk"></ul>
             </div>
             <div class="led-panel">
@@ -162,7 +166,7 @@ DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
           <div class="p5-grid">
             <div class="spoke-wrap">
               <svg id="spokeGauge" viewBox="0 0 120 120" aria-label="Percentual de registros com fonte oficial ou conclusão"></svg>
-              <p class="cap" id="gaugeCap" style="text-align:center">—</p>
+              <p class="cap cap-center" id="gaugeCap">—</p>
             </div>
             <div class="rec-scroll">
               <ol class="code" id="highlightsList"></ol>
@@ -298,7 +302,7 @@ DESCRIÇÃO:    Cockpit executivo 3D interativo dos 6 eixos de formação,
   </div>
 
   <noscript>
-    <p style="padding:20px;color:#F5D27E;font-family:monospace">Este Mapa Vivo 3D requer JavaScript habilitado para renderizar os 6 eixos e indicadores.</p>
+    <p class="noscript-msg">Este Mapa Vivo 3D requer JavaScript habilitado para renderizar os 6 eixos e indicadores.</p>
   </noscript>
 
   <script src="js/formacao-data.js" defer></script>

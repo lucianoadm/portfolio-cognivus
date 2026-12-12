@@ -650,3 +650,11 @@ a:hover { color: #FFFFFF; text-decoration-color: var(--gold-bright); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sprite SVG oculto sem atributo style inline */
+.svg-sprite-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

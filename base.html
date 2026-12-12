@@ -12,24 +12,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none';"
+    >
     <meta name="theme-color" content="#0a1128">
     <meta name="description" content="Manifesto pessoal de Luciano P. de Moura e a Hexalogia Inabalável: seis canções sobre fé, tempo, legado e reconstrução.">
     <meta property="og:title" content="O Outro Lado da Moeda">
     <meta property="og:description" content="A ciência por trás da paixão, o rigor por trás do manifesto. Ouça a Hexalogia — Inabalável.">
     <meta property="og:type" content="website">
     <title>O Outro Lado da Moeda | Luciano P. de Moura</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <a class="skip" href="#hexalogia">Ir direto ao player</a>
 
-    <!-- Ícones reutilizáveis (SVG inline: renderizam igual em todos os aparelhos) -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Ícones reutilizáveis -->
+    <svg class="sr-only" aria-hidden="true">
         <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
         <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
         <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></symbol>
